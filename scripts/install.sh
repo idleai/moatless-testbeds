@@ -31,7 +31,7 @@ kubectl apply -f <(envsubst < k8s/api-service.yaml)
 echo "---"
 echo "Waiting for external IP (this might take a few minutes)..."
 while true; do
-    export TESTBED_API_IP=$(kubectl get service testbed-api-service -n $TESTBED_NAMESPACE -o jsonpath='{.status.loadBalancer.ingress[0].ip}' 2>/dev/null)
+    export TESTBED_API_IP=$(kubectl get service testbed-api-service -o jsonpath='{.spec.externalIPs[0]}' 2>/dev/null)
     if [ -n "$TESTBED_API_IP" ]; then
         echo "API is available at: http://$TESTBED_API_IP"
         
@@ -52,3 +52,5 @@ echo "Checking health endpoint http://$TESTBED_API_IP/health (this might take a 
 curl "http://$TESTBED_API_IP/health"
 
 echo "Installation complete!"
+
+# kubectl label node htower node-purpose=testbeds

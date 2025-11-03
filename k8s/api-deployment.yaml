@@ -35,11 +35,11 @@ spec:
             fieldRef:
               fieldPath: metadata.namespace
         - name: SWEBENCH_DOCKER_REGISTRY
-          value: "${SWEBENCH_DOCKER_REGISTRY}"
+          value: "swebench"
         - name: SWEBENCH_IMAGE_PREFIX
-          value: "${SWEBENCH_IMAGE_PREFIX}"
+          value: "sweb.eval.x86_64."
         - name: ENABLE_EXEC
-          value: "${ENABLE_EXEC}"
+          value: "false"
       volumes:
       - name: api-keys
         secret:
